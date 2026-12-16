@@ -5,6 +5,8 @@ const limits = {
   message: 1500
 };
 
+const allowedTopics = new Set(["Учебный вопрос", "Техническая проблема", "Другое"]);
+
 function json(data, status = 200) {
   return Response.json(data, {
     status,
@@ -63,6 +65,7 @@ export default {
     const name = normalize(body.name, limits.name);
     const email = normalize(body.email, limits.email).toLowerCase();
     const phone = normalize(body.phone, limits.phone);
+    const topic = body.topic;
     const message = normalize(body.message, limits.message);
     const consent = body.consent === true;
 
@@ -74,6 +77,9 @@ export default {
     }
     if (!isPhone(phone)) {
       return json({ error: "Проверьте формат телефона." }, 400);
+    }
+    if (!allowedTopics.has(topic)) {
+      return json({ error: "Выберите допустимую тему обращения." }, 400);
     }
     if (message.length < 10) {
       return json({ error: "Сообщение должно содержать минимум 10 символов." }, 400);
@@ -101,6 +107,7 @@ export default {
       `Имя: ${name}`,
       `Email: ${email}`,
       `Телефон: ${phone || "не указан"}`,
+      `Тема обращения: ${topic}`,
       "",
       "Сообщение:",
       message,

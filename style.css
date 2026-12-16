@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --background: #eef3f8;
+  --background: #f3edf9;
   --surface: #ffffff;
-  --text: #182230;
-  --muted: #617083;
-  --primary: #155eef;
-  --primary-hover: #004eeb;
-  --border: #d7e0ea;
+  --text: #29213a;
+  --muted: #746780;
+  --primary: #7952b3;
+  --primary-hover: #634197;
+  --border: #e0d6ed;
   --success-bg: #eaf8ef;
   --success-text: #176b3a;
   --error-bg: #fff0f0;
@@ -22,7 +22,7 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at top left, rgba(21, 94, 239, 0.14), transparent 34rem),
+    radial-gradient(circle at top left, rgba(151, 110, 211, 0.18), transparent 34rem),
     var(--background);
   color: var(--text);
 }
@@ -40,15 +40,15 @@ body {
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(215, 224, 234, 0.8);
+  border: 1px solid rgba(224, 214, 237, 0.8);
   border-radius: 24px;
-  box-shadow: 0 24px 70px rgba(31, 48, 74, 0.14);
+  box-shadow: 0 24px 70px rgba(74, 42, 110, 0.14);
 }
 
 .contact-card__intro {
   padding: 56px 46px;
   color: #ffffff;
-  background: linear-gradient(145deg, #0b4ecc, #173d8f);
+  background: linear-gradient(145deg, #7650a8, #48306f);
 }
 
 .eyebrow {
@@ -57,7 +57,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #bcd4ff;
+  color: #e9d8ff;
 }
 
 h1 {
@@ -68,7 +68,7 @@ h1 {
 
 .contact-card__intro > p:not(.eyebrow) {
   margin: 0;
-  color: #dbe7ff;
+  color: #f1e7fc;
   line-height: 1.7;
 }
 
@@ -83,7 +83,7 @@ h1 {
 .advantages li {
   position: relative;
   padding-left: 28px;
-  color: #eef4ff;
+  color: #f8f2ff;
   line-height: 1.5;
 }
 
@@ -91,7 +91,7 @@ h1 {
   content: "✓";
   position: absolute;
   left: 0;
-  color: #8fb7ff;
+  color: #d7baff;
   font-weight: 800;
 }
 
@@ -122,13 +122,14 @@ label span[aria-hidden="true"] {
 }
 
 input,
+select,
 textarea {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 13px 14px;
   color: var(--text);
-  background: #fbfcfe;
+  background: #fcfaff;
   font: inherit;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
@@ -140,13 +141,15 @@ textarea {
 }
 
 input:focus,
+select:focus,
 textarea:focus {
   border-color: var(--primary);
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(21, 94, 239, 0.12);
+  box-shadow: 0 0 0 4px rgba(121, 82, 179, 0.15);
 }
 
 input:user-invalid,
+select:user-invalid,
 textarea:user-invalid {
   border-color: #d92d20;
 }
@@ -161,7 +164,7 @@ small,
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  color: #445064;
+  color: #554765;
   font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.45;
@@ -238,4 +241,21 @@ button:disabled {
   .advantages {
     display: none;
   }
+}
+
+.student-info {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.30);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #f1e7fc;
+}
+
+select:invalid {
+  color: var(--muted);
+}
+
+select option {
+  color: var(--text);
 }
